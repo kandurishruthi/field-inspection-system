@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres:16
+    container_name: field-inspection-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: field_inspection
+      POSTGRES_USER: field_user
+      POSTGRES_PASSWORD: field_password
+    ports:
+      - "5435:5432"
+    volumes:
+      - field_inspection_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U field_user -d field_inspection"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+volumes:
+  field_inspection_data:
