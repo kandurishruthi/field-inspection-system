@@ -14,7 +14,7 @@ from .security import hash_password, verify_password, create_token, current_user
 app = FastAPI(title="Field Inspection API", version="1.0.0", description="Offline-first inspection management API")
 UPLOAD_DIR = Path(__file__).resolve().parent.parent / "uploads"
 MAX_PHOTO_BYTES = 3 * 1024 * 1024
-origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173").split(",")
+origins = os.getenv("CORS_ORIGINS", "http://localhost:5173,http://127.0.0.1:5173 ,https://field-inspection-system-x5ze.vercel.app").split(",")
 app.add_middleware(CORSMiddleware, allow_origins=origins, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 
 def save_inspection_photo(photo_data: str) -> str:
